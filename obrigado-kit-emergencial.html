@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Compra confirmada · Kit Emergencial de Controle Emocional</title>
+<script>
+  var PIXEL_ID = '1417219580576846';
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', PIXEL_ID);
+  fbq('track', 'PageView');
+  (function(){
+    var q = location.search || '';
+    var chave = 'compra-registrada:' + (q || ('sem-params-' + new Date().toISOString().slice(0,10)));
+    var jaFoi = false; try { jaFoi = localStorage.getItem(chave) === '1'; } catch(e){}
+    if (!jaFoi) {
+      fbq('track', 'Purchase', {content_name: 'Kit Emergencial de Controle Emocional', value: 27.00, currency: 'BRL'});
+      try { localStorage.setItem(chave, '1'); } catch(e){}
+    }
+  })();
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1417219580576846&ev=PageView&noscript=1"/></noscript>
+<style>
+@font-face{font-family:"Branch";src:url(fonts/branch.woff2) format("woff2");font-display:swap}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px;
+  background:linear-gradient(160deg,#2A2618 0%,#3B3622 55%,#4A4A33 100%);color:#F6F2EA;
+  font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;text-align:center}
+.card{max-width:520px;width:100%}
+.check{width:64px;height:64px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;
+  border:2px solid #D9B66E;color:#D9B66E;font-size:30px}
+h1{font-family:"Branch",Georgia,serif;font-weight:400;font-size:38px;line-height:1.15;margin-bottom:14px}
+p{font-size:16px;color:#E4DCC6;margin-bottom:12px}
+.btn{display:inline-block;margin-top:18px;padding:17px 34px;border-radius:50px;text-decoration:none;
+  background:linear-gradient(180deg,#E3C27A,#C9A458);color:#2A2618;font-weight:700;font-size:15px;letter-spacing:.5px}
+.small{font-size:13px;color:#B9B19A;margin-top:22px}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="check" aria-hidden="true">✓</div>
+  <h1>Sua compra foi confirmada!</h1>
+  <p>Que alegria ter você aqui. O seu <strong>Kit Emergencial de Controle Emocional</strong> já está liberado.</p>
+  <p id="aviso">Em instantes você será levada para a sua área de acesso.</p>
+  <a class="btn" id="acesso" href="https://v3.nutror.com/integration/directaccess/">Acessar meu kit agora</a>
+  <p class="small">O acesso também foi enviado para o seu e-mail. Se não encontrar, dê uma olhadinha no spam.<br>Um abraço, Sibele · Saberes da Alma</p>
+</main>
+<script>
+  // Repassa para a área de membros (Nutror) os mesmos dados que a Eduzz enviou para esta página
+  (function(){
+    var destino = 'https://v3.nutror.com/integration/directaccess/' + (location.search || '');
+    var a = document.getElementById('acesso');
+    a.href = destino;
+    setTimeout(function(){ location.href = destino; }, 2500);
+  })();
+</script>
+</body>
+</html>

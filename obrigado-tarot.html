@@ -44,6 +44,18 @@ footer{text-align:center;font-size:13px;color:#7a7660;padding:26px 18px 40px}
     document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', PIXEL_ID);
     fbq('track', 'PageView');
+    // Compra do Desafio (esta é a página de obrigado da Eduzz para o Desafio e o Kit Desafio)
+    (function(){
+      var q = location.search || '';
+      var kit = /3157210|rdvgskg4/.test(q);
+      var valor = kit ? 27.00 : 17.00;
+      var chave = 'compra-registrada:' + (q || ('sem-params-' + new Date().toISOString().slice(0,10)));
+      var jaFoi = false; try { jaFoi = localStorage.getItem(chave) === '1'; } catch(e){}
+      if (!jaFoi) {
+        fbq('track', 'Purchase', {content_name: kit ? 'Kit Desafio Completo' : 'Desafio Tarot em 3 Dias', value: valor, currency: 'BRL'});
+        try { localStorage.setItem(chave, '1'); } catch(e){}
+      }
+    })();
     fbq('track', 'ViewContent', {content_name: 'Caminho do Tarot Intuitivo (oferta R$67)', value: 67.00, currency: 'BRL'});
   }
 </script>
