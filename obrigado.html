@@ -188,7 +188,7 @@ if (PIXEL_ID) {
     document.getElementById('intro').textContent = 'Depois que o boleto for pago, é só seguir estes passos:';
   }
   if (prod) {
-    document.getElementById('intro').innerHTML = (boleto ? 'Depois que o boleto for pago, seu ' : 'Seu ') +
+    document.getElementById('intro').innerHTML = (boleto ? 'Depois que o boleto for pago, o seu material ' : 'O seu material ') +
       '<strong>' + prod[0] + '</strong> chega no seu e-mail. Olha só como acessar:';
   }
   var of = prod ? OFERTAS[prod[2]] : null;
