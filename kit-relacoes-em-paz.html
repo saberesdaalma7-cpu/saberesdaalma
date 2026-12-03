@@ -405,5 +405,15 @@
     });
   });
 </script>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search),keep=new URLSearchParams();
+  q.forEach(function(v,k){if(/^(utm_|fbclid$|src$|sck$)/.test(k))keep.set(k,v)});
+  if(![...keep].length)return;
+  document.querySelectorAll('a[href*="eduzz.com/"]').forEach(function(a){
+    var u=new URL(a.href);keep.forEach(function(v,k){u.searchParams.set(k,v)});a.href=u.toString();
+  });
+})();
+</script>
 </body>
 </html>

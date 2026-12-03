@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Compra confirmada · Saberes da Alma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+/* ============================================================
+   PÁGINA DE OBRIGADO ÚNICA (kits e e-books avulsos)
+   A Eduzz manda a compradora pra cá com ?p=CODIGO do produto.
+   Cartão/Pix: registra a compra no pixel (uma vez só).
+   Boleto (?b=1): não registra compra, porque ainda não foi pago.
+   ============================================================ */
+var PIXEL_ID = '1417219580576846';
+var CHK = {
+  relacoes:   'https://chk.eduzz.com/dws3rt5b',
+  liberte:    'https://chk.eduzz.com/sxlmwepz',
+  professora: 'https://chk.eduzz.com/iioy6ha4',
+  biblioteca: 'https://chk.eduzz.com/x4vy47vm',
+  tarot:      'https://sun.eduzz.com/qc7lysjq'
+};
+var OFERTAS = {
+  relacoes: {eyebrow:'Pra continuar o cuidado', titulo:'Kit Relações em Paz', texto:'Controle emocional nas crises, conversas sem explosão e a confiança de volta. Três guias que conversam entre si.', de:'R$ 49,80', por:'27', pagina:'kit-relacoes-em-paz.html', chk:'relacoes'},
+  liberte:  {eyebrow:'Pra continuar o cuidado', titulo:'Kit Liberte-se dos Padrões', texto:'Autossabotagem, perfeccionismo e o passo a passo pra reprogramar padrões emocionais. Três guias que se completam.', de:'R$ 86,80', por:'47', pagina:'kit-liberte-se-dos-padroes.html', chk:'liberte'},
+  professora:{eyebrow:'Pra completar o seu cuidado', titulo:'Kit Professora em Equilíbrio', texto:'Planner de bem-estar emocional de 129 páginas, Desafio de 21 dias e Banhos energéticos. De professora pra professora.', de:'R$ 87,80', por:'37', pagina:'kit-professora-em-equilibrio.html', chk:'professora'},
+  biblioteca:{eyebrow:'O próximo passo', titulo:'Biblioteca Saberes da Alma', texto:'Todos os meus guias de equilíbrio emocional num só lugar: 7 e-books + o Kit emergencial na área de membros. Um apoio pra cada momento.', de:'R$ 183,50', por:'77', pagina:'biblioteca-saberes-da-alma.html', chk:'biblioteca'},
+  tarot:    {eyebrow:'Um presente pra sua intuição', titulo:'Desafio Tarot em 3 Dias', texto:'Em três dias, você aprende a tirar suas primeiras cartas e a ler pra si mesma e pra quem ama. Com o baralho clássico pra imprimir incluso.', de:'', por:'17', pagina:'desafio-tarot-em-3-dias.html', chk:'tarot'}
+};
+/* codigo: [nome, valor, oferta] */
+var PRODUTOS = {
+  'kit-relacoes':  ['Kit Relações em Paz', 27.00, 'biblioteca'],
+  'kit-liberte':   ['Kit Liberte-se dos Padrões', 47.00, 'biblioteca'],
+  'kit-professora':['Kit Professora em Equilíbrio', 37.00, 'biblioteca'],
+  'biblioteca':    ['Biblioteca Saberes da Alma', 77.00, 'tarot'],
+  'explodir':      ['Como não explodir em discussões', 19.90, 'relacoes'],
+  'confiar':       ['Como voltar a confiar nas pessoas', 19.90, 'relacoes'],
+  'autossabotar':  ['Como parar de se autossabotar', 19.90, 'liberte'],
+  'perfeita':      ['Libertando-se da necessidade de ser perfeita', 19.90, 'liberte'],
+  'reprogramar':   ['Guia prático: reprogramar padrões emocionais', 47.00, 'biblioteca'],
+  'rotina':        ['Rotina 15 minutos para equilíbrio emocional', 19.90, 'biblioteca'],
+  'banhos':        ['Ebook banhos energéticos para professores', 10.90, 'professora'],
+  'desafio21':     ['Desafio de 21 dias para educadores', 19.90, 'professora'],
+  'planner':       ['Planner de Bem-estar emocional para professoras', 57.00, 'biblioteca']
+};
+var q = new URLSearchParams(location.search);
+var cod = q.get('p') || '';
+var boleto = q.get('b') === '1';
+var prod = PRODUTOS[cod] || null;
+
+if (PIXEL_ID) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', PIXEL_ID);
+  fbq('track', 'PageView');
+  // Só registra compra se veio de um checkout da Eduzz (evita compra falsa ao abrir o link à mão)
+  var veioDaEduzz = /eduzz\.com/.test(document.referrer || '');
+  if (prod && !boleto && veioDaEduzz) {
+    var trans = q.get('trans_cod') || q.get('transaction') || q.get('trans') || '';
+    var chave = 'compra:' + cod + ':' + (trans || new Date().toISOString().slice(0,10));
+    var jaFoi = false; try { jaFoi = localStorage.getItem(chave) === '1'; } catch(e){}
+    if (!jaFoi) {
+      fbq('track', 'Purchase', {content_name: prod[0], value: prod[1], currency: 'BRL'}, trans ? {eventID: 'eduzz-' + trans} : undefined);
+      try { localStorage.setItem(chave, '1'); } catch(e){}
+    }
+  }
+}
+</script>
+<style>
+  :root{
+    --brown:#3B3622; --brown-soft:#5A5440; --olive:#858B72; --olive-deep:#545A47;
+    --beige:#E6DFC6; --cream:#F7F3E6; --paper:#FBF8EF; --gold:#B39552; --gold-deep:#8A6D2F; --gold-light:#E2C77F;
+    --serif:'Cormorant Garamond', Georgia, serif; --sans:'Montserrat', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--brown);font-family:var(--sans);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block;height:auto}
+  .narrow{max-width:680px;margin:0 auto;padding:0 22px}
+  h1,h2{font-family:var(--serif);font-weight:600;line-height:1.1;margin:0}
+  h1{font-size:clamp(38px,6vw,56px)}
+  h2{font-size:clamp(30px,4.4vw,42px)}
+  p{margin:0 0 16px}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep)}
+  .rule{width:88px;height:2px;background:var(--gold);margin:20px auto}
+  .center{text-align:center}
+  .ok{background:#E6EEDB;color:#2F3A2C;text-align:center;padding:14px 18px;font-weight:600;font-size:15px;border-bottom:1px solid #cfdcbd}
+  .ok.bol{background:var(--beige);color:var(--brown);border-color:rgba(179,149,82,.4)}
+  .top{padding:22px 0;border-bottom:1px solid rgba(179,149,82,.35);background:var(--paper)}
+  .lockup{display:flex;align-items:center;justify-content:center;gap:14px}
+  .lock-sym{width:54px}
+  .lock-txt{display:flex;flex-direction:column;line-height:1.1}
+  .lock-name{font-family:var(--serif);font-size:30px;font-weight:600;background:linear-gradient(100deg,#8A6D2F 0%,#C9A85C 35%,#E2C77F 55%,#A9853C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lock-tag{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);font-weight:500;margin-top:4px}
+  section{padding:56px 0}
+  .alt{background:var(--cream)}
+  ol.steps{list-style:none;padding:0;margin:26px 0 0;counter-reset:s;text-align:left}
+  ol.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(179,149,82,.35)}
+  ol.steps li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--brown);color:var(--gold-light);display:grid;place-items:center;font-weight:600;font-size:15px}
+  .offer{background:var(--olive-deep);color:var(--cream);padding:42px 30px;text-align:center;border:1.5px solid var(--gold)}
+  .offer h2{color:var(--cream)}
+  .offer .eyebrow{color:var(--gold-light)}
+  .offer .rule{background:var(--gold-light)}
+  .offer p{color:#E9E3CE}
+  .old{text-decoration:line-through;opacity:.8;font-size:17px}
+  .price{font-family:var(--serif);font-size:64px;font-weight:600;line-height:1;color:var(--gold-light);margin:6px 0 18px}
+  .price span{font-size:28px;vertical-align:top;margin-right:4px}
+  .btn{display:flex;align-items:center;justify-content:center;min-height:58px;padding:16px 28px;border-radius:999px;background:var(--gold-light);color:var(--brown);font-weight:600;font-size:16px;letter-spacing:.03em;text-decoration:none;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+  .btn:hover{background:#ecd696}
+  .link{display:inline-block;margin-top:16px;color:#E9E3CE;font-size:14px}
+  .wa{display:inline-flex;align-items:center;gap:10px;margin-top:8px;padding:14px 26px;border-radius:999px;border:1.5px solid var(--brown);color:var(--brown);text-decoration:none;font-weight:600}
+  footer{padding:30px 0;background:var(--brown);color:#DCD5BD;font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="ok" id="faixa">✓ Compra confirmada! Seu acesso já está a caminho do seu e-mail.</div>
+
+<header class="top">
+  <div class="lockup">
+    <img src="img/kit-professora/logo.webp" alt="" width="200" height="185" class="lock-sym">
+    <div class="lock-txt">
+      <span class="lock-name">Saberes da Alma</span>
+      <span class="lock-tag">Consciência e Integração Emocional</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="narrow center">
+      <div class="eyebrow">Que alegria ter você aqui</div>
+      <h1 style="margin-top:12px" id="titulo">Obrigada pela confiança</h1>
+      <div class="rule"></div>
+      <p id="intro">Seu material já está separado pra você. Olha só como acessar:</p>
+      <ol class="steps" id="passos">
+        <li><span>Abra o e-mail que você usou na compra. A mensagem vem da <strong>Eduzz</strong>, com o link de acesso.</span></li>
+        <li><span>Não achou? Dá uma olhada no <strong>spam</strong> e na aba <strong>Promoções</strong>.</span></li>
+        <li><span>Os PDFs abrem no celular, tablet ou computador. Salve no seu aparelho pra ter sempre à mão.</span></li>
+      </ol>
+      <p class="small" style="margin-top:22px;font-size:15px;color:var(--brown-soft)">Ficou alguma dúvida? Escreve pra <a href="mailto:saberes.da.alma7@gmail.com" style="color:var(--gold-deep)">saberes.da.alma7@gmail.com</a> que eu te respondo.</p>
+    </div>
+  </section>
+
+  <section class="alt" id="blocoOferta" hidden>
+    <div class="narrow">
+      <div class="offer">
+        <div class="eyebrow" id="ofEyebrow"></div>
+        <h2 style="margin-top:12px" id="ofTitulo"></h2>
+        <div class="rule"></div>
+        <p id="ofTexto"></p>
+        <div class="old" id="ofDe"></div>
+        <div class="price"><span>R$</span><b id="ofPor" style="font-weight:600"></b></div>
+        <a class="btn" id="ofBtn" href="#">Quero aproveitar</a>
+        <a class="link" id="ofPagina" href="#">Ver tudo o que vem antes de decidir</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="narrow center">
+      <h2 style="font-size:clamp(26px,3.6vw,34px)">Vem fazer parte da comunidade</h2>
+      <div class="rule"></div>
+      <p>No grupo do WhatsApp eu compartilho conteúdos, práticas e novidades do Saberes da Alma.</p>
+      <a class="wa" href="https://chat.whatsapp.com/KlpqTiuj4xCCtbp5WlG5hV" target="_blank" rel="noopener">Entrar no grupo</a>
+      <p style="margin-top:34px;font-family:var(--serif);font-style:italic;font-size:22px">Com carinho,<br>Si</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Saberes da Alma · Consciência e Integração Emocional</p>
+</footer>
+
+<script>
+(function(){
+  if (boleto) {
+    var f = document.getElementById('faixa');
+    f.className = 'ok bol';
+    f.textContent = 'Boleto gerado! Assim que o pagamento for compensado (até 3 dias úteis), seu acesso chega por e-mail.';
+    document.getElementById('titulo').textContent = 'Falta só um passinho';
+    document.getElementById('intro').textContent = 'Depois que o boleto for pago, é só seguir estes passos:';
+  }
+  if (prod) {
+    document.getElementById('intro').innerHTML = (boleto ? 'Depois que o boleto for pago, seu ' : 'Seu ') +
+      '<strong>' + prod[0] + '</strong> chega no seu e-mail. Olha só como acessar:';
+  }
+  var of = prod ? OFERTAS[prod[2]] : null;
+  if (!of) return;
+  document.getElementById('ofEyebrow').textContent = of.eyebrow;
+  document.getElementById('ofTitulo').textContent = of.titulo;
+  document.getElementById('ofTexto').textContent = of.texto;
+  document.getElementById('ofDe').textContent = of.de ? 'Separados: ' + of.de : '';
+  document.getElementById('ofPor').textContent = of.por;
+  var b = document.getElementById('ofBtn');
+  b.href = CHK[of.chk];
+  b.textContent = 'Quero aproveitar · R$ ' + of.por;
+  b.addEventListener('click', function(){
+    try { if (window.fbq) fbq('track','InitiateCheckout',{content_name: of.titulo + ' (pós-compra)', value: parseFloat(of.por), currency:'BRL'}); } catch(e){}
+  });
+  document.getElementById('ofPagina').href = of.pagina;
+  document.getElementById('blocoOferta').hidden = false;
+})();
+</script>
+</body>
+</html>
