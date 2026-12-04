@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pagamento confirmado · Agende seu atendimento · Saberes da Alma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brown:#3B3622; --brown-soft:#5A5440; --olive-deep:#545A47;
+    --beige:#E6DFC6; --cream:#F7F3E6; --paper:#FBF8EF; --gold:#B39552; --gold-deep:#8A6D2F; --gold-light:#E2C77F;
+    --serif:'Cormorant Garamond', Georgia, serif; --sans:'Montserrat', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--brown);font-family:var(--sans);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block;height:auto}
+  .narrow{max-width:640px;margin:0 auto;padding:0 22px}
+  h1{font-family:var(--serif);font-weight:600;line-height:1.1;margin:0;font-size:clamp(36px,6vw,52px)}
+  p{margin:0 0 16px}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep)}
+  .rule{width:88px;height:2px;background:var(--gold);margin:20px auto}
+  .center{text-align:center}
+  .ok{background:#E6EEDB;color:#2F3A2C;text-align:center;padding:14px 18px;font-weight:600;font-size:15px;border-bottom:1px solid #cfdcbd}
+  .ok.bol{background:var(--beige);color:var(--brown)}
+  .top{padding:22px 0;border-bottom:1px solid rgba(179,149,82,.35)}
+  .lockup{display:flex;align-items:center;justify-content:center;gap:14px}
+  .lock-sym{width:54px}
+  .lock-txt{display:flex;flex-direction:column;line-height:1.1}
+  .lock-name{font-family:var(--serif);font-size:30px;font-weight:600;background:linear-gradient(100deg,#8A6D2F 0%,#C9A85C 35%,#E2C77F 55%,#A9853C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lock-tag{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);font-weight:500;margin-top:4px}
+  section{padding:56px 0}
+  ol.steps{list-style:none;padding:0;margin:26px 0 30px;counter-reset:s;text-align:left}
+  ol.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(179,149,82,.35)}
+  ol.steps li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--brown);color:var(--gold-light);display:grid;place-items:center;font-weight:600;font-size:15px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:16px 28px;border-radius:999px;background:#2F6B45;color:#fff;font-weight:600;font-size:17px;text-decoration:none;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+  .btn:hover{filter:brightness(1.07)}
+  .small{font-size:14px;color:var(--brown-soft)}
+  footer{padding:30px 0;background:var(--brown);color:#DCD5BD;font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="ok" id="faixa">✓ Pagamento confirmado! Agora é só agendar o seu atendimento.</div>
+
+<header class="top">
+  <div class="lockup">
+    <img src="img/kit-professora/logo.webp" alt="" width="200" height="185" class="lock-sym">
+    <div class="lock-txt">
+      <span class="lock-name">Saberes da Alma</span>
+      <span class="lock-tag">Consciência e Integração Emocional</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="narrow center">
+      <div class="eyebrow">Que alegria cuidar de você</div>
+      <h1 style="margin-top:12px" id="titulo">Vamos marcar o seu atendimento</h1>
+      <div class="rule"></div>
+      <p id="intro">Obrigada pela confiança. Pra combinarmos o melhor dia e horário, me chama no WhatsApp:</p>
+      <a class="btn" id="wa" href="https://wa.me/5511910319300" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+      <ol class="steps">
+        <li><span>Me mande a mensagem pelo botão acima. Ela já vai pronta, é só enviar.</span></li>
+        <li><span>Combinamos juntas o dia, o horário e a forma do atendimento.</span></li>
+        <li><span>Você também recebe a confirmação da compra no seu e-mail, enviada pela <strong>Eduzz</strong>.</span></li>
+      </ol>
+      <p class="small">Prefere e-mail? Escreve pra <a href="mailto:saberes.da.alma7@gmail.com" style="color:var(--gold-deep)">saberes.da.alma7@gmail.com</a>.</p>
+      <p style="margin-top:34px;font-family:var(--serif);font-style:italic;font-size:22px">Com carinho,<br>Si</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Saberes da Alma · Terapias Energéticas Integrativas</p>
+</footer>
+
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var tipo = q.get('p') === 'programa' ? 'o meu programa de harmonização energética' : 'a minha sessão terapêutica';
+  var boleto = q.get('b') === '1';
+  var msg = boleto
+    ? 'Olá, Si! Gerei o boleto para ' + tipo + ' e quero já deixar o agendamento encaminhado.'
+    : 'Olá, Si! Acabei de pagar ' + tipo + ' e quero agendar.';
+  document.getElementById('wa').href = 'https://wa.me/5511910319300?text=' + encodeURIComponent(msg);
+  if (boleto) {
+    var f = document.getElementById('faixa');
+    f.className = 'ok bol';
+    f.textContent = 'Boleto gerado! Assim que o pagamento for compensado (até 3 dias úteis), confirmamos o seu horário.';
+    document.getElementById('intro').textContent = 'Já pode me chamar no WhatsApp pra irmos vendo o melhor dia e horário:';
+  }
+})();
+</script>
+</body>
+</html>
