@@ -89,6 +89,8 @@ p{margin:0 0 1em}
 .gift .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--brown);background:var(--beige);border-radius:999px;padding:3px 12px;margin-bottom:10px}
 .gift h3{font-size:25px;margin-bottom:8px;color:var(--forest)}
 .gift p{font-size:15px;margin:0}
+.gift .val{font-size:14px;font-weight:700;color:var(--gold);margin:-4px 0 8px}
+.plan .liv{white-space:nowrap;font-size:13.5px;font-weight:600;color:var(--olive);margin-left:4px}
 /* author */
 .author{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,60px);align-items:center}
 .author .ph{border-radius:22px;aspect-ratio:4/5;overflow:hidden;box-shadow:0 20px 40px rgba(47,58,44,.25);border:1px solid #E3DAC0}
@@ -298,12 +300,12 @@ footer img{width:110px}
   <div class="wrap">
     <div class="narrow center">
       <h2>Os presentes do Kit Desafio Completo</h2>
-      <p style="margin-top:16px">Escolhendo o kit, o desafio vem com três materiais para a sua prática continuar depois dos três dias.</p>
+      <p style="margin-top:16px">Escolhendo o kit, o desafio vem com três materiais para a sua prática continuar depois dos três dias. Juntos, eles valem R$ 47,70.</p>
     </div>
     <div class="gifts">
-      <div class="gift"><div class="im"><img src="img/desafio-tarot/03-capa-do-guia-de-perguntas-poderosas.webp" width="520" height="390" loading="lazy" decoding="async" alt="Capa do Guia de Perguntas Poderosas"></div><div class="tx"><span class="tag">Presente 1</span><h3>Guia de Perguntas Poderosas</h3><p>Muitas vezes a leitura trava na pergunta, não na carta. São 100 perguntas prontas, organizadas por tema: amor, família, carreira, decisões e autoconhecimento.</p></div></div>
-      <div class="gift"><div class="im"><img src="img/desafio-tarot/04-pagina-do-palavras-chave-do-tarot.webp" width="360" height="475" loading="lazy" decoding="async" alt="Página do Palavras-Chave do Tarot"></div><div class="tx"><span class="tag">Presente 2</span><h3>Palavras-Chave do Tarot</h3><p>Uma cola bonita para ter do lado do baralho: luz, sombra e significado invertido de cada carta, para consultar sem precisar decorar.</p></div></div>
-      <div class="gift"><div class="im"><img src="img/desafio-tarot/05-capa-do-tarot-para-o-dia-a-dia.webp" width="520" height="398" loading="lazy" decoding="async" alt="Capa do Tarot para o Dia a Dia"></div><div class="tx"><span class="tag">Presente 3</span><h3>Tarot para o Dia a Dia</h3><p>Um jeito simples de consultar as cartas em poucos minutos, em qualquer lugar, para as pequenas escolhas do cotidiano.</p></div></div>
+      <div class="gift"><div class="im"><img src="img/desafio-tarot/03-capa-do-guia-de-perguntas-poderosas.webp" width="520" height="390" loading="lazy" decoding="async" alt="Capa do Guia de Perguntas Poderosas"></div><div class="tx"><span class="tag">Presente 1</span><div class="val">Vale R$ 19,90</div><h3>Guia de Perguntas Poderosas</h3><p>Muitas vezes a leitura trava na pergunta, não na carta. São 100 perguntas prontas, organizadas por tema: amor, família, carreira, decisões e autoconhecimento.</p></div></div>
+      <div class="gift"><div class="im"><img src="img/desafio-tarot/04-pagina-do-palavras-chave-do-tarot.webp" width="360" height="475" loading="lazy" decoding="async" alt="Página do Palavras-Chave do Tarot"></div><div class="tx"><span class="tag">Presente 2</span><div class="val">Vale R$ 14,90</div><h3>Palavras-Chave do Tarot</h3><p>Uma cola bonita para ter do lado do baralho: luz, sombra e significado invertido de cada carta, para consultar sem precisar decorar.</p></div></div>
+      <div class="gift"><div class="im"><img src="img/desafio-tarot/05-capa-do-tarot-para-o-dia-a-dia.webp" width="520" height="398" loading="lazy" decoding="async" alt="Capa do Tarot para o Dia a Dia"></div><div class="tx"><span class="tag">Presente 3</span><div class="val">Vale R$ 12,90</div><h3>Tarot para o Dia a Dia</h3><p>Um jeito simples de consultar as cartas em poucos minutos, em qualquer lugar, para as pequenas escolhas do cotidiano.</p></div></div>
     </div>
   </div>
 </section>
@@ -348,11 +350,11 @@ footer img{width:110px}
         <ul>
           <li><b>E-book Desafio Tarot em 3 Dias</b></li>
           <li><b>Baralho clássico para imprimir (78 cartas)</b></li>
-          <li>Guia de Perguntas Poderosas (100 perguntas)</li>
-          <li>Palavras-Chave do Tarot</li>
-          <li>Tarot para o Dia a Dia</li>
+          <li>Guia de Perguntas Poderosas (100 perguntas) <span class="liv">R$ 19,90</span></li>
+          <li>Palavras-Chave do Tarot <span class="liv">R$ 14,90</span></li>
+          <li>Tarot para o Dia a Dia <span class="liv">R$ 12,90</span></li>
         </ul>
-        <div class="save" id="kit-save">Por só R$ 10 a mais, você leva os três presentes</div>
+        <div class="save" id="kit-save">R$ 47,70 em presentes por só R$ 10 a mais</div>
         <div class="price"><span class="old" id="kit-old" hidden>R$ 37</span><small>R$</small><span id="kit-price">27</span></div>
         <div class="kit-timer" id="kit-timer" hidden></div>
         <p class="note">pagamento único</p>
@@ -457,7 +459,7 @@ footer img{width:110px}
     antigo.searchParams.forEach(function(v,k){ novo.searchParams.set(k,v); });
     btn.href = novo.toString();
     price.textContent = '37'; old.hidden = true; kt.hidden = true;
-    save.textContent = 'Por R$ 20 a mais, você leva os três presentes';
+    save.textContent = 'R$ 47,70 em presentes por R$ 20 a mais';
     bar.className = 'timerbar ended';
     bar.innerHTML = 'A oferta de boas-vindas terminou. O Kit Desafio Completo agora custa R$ 37. <a href="#oferta">Ver opções</a>';
     bar.hidden = false;
