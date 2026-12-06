@@ -136,6 +136,26 @@ p{margin:0 0 1em}
 .old{font:600 18px "Montserrat";opacity:.55;text-decoration:line-through;margin-right:8px;vertical-align:middle}
 .kit-timer{background:#F1E6CC;border:1px dashed var(--gold);border-radius:12px;padding:9px 12px;font-size:14px;font-weight:600;color:var(--brown);text-align:center;margin:0 0 16px}
 [hidden]{display:none!important}
+.timerbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;padding:8px 12px;font-size:14px}
+.cd{display:inline-flex;align-items:center;gap:4px;font:700 18px/1 "Montserrat",sans-serif;font-variant-numeric:tabular-nums}
+.cd i{font-style:normal;background:#231F12;color:var(--gold2);border-radius:7px;padding:6px 7px;min-width:2.1em;text-align:center;box-shadow:inset 0 -2px 0 rgba(255,255,255,.08)}
+.cd em{font-style:normal;font-weight:700;color:inherit}
+.cd.lg{font-size:30px;gap:6px}
+.cd.lg i{padding:10px 10px;border-radius:10px}
+.cd-lbl{display:flex;justify-content:center;gap:34px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-top:5px}
+.hero-timer{margin-top:22px;display:inline-block;background:rgba(246,241,228,.07);border:1.5px solid var(--gold);border-radius:16px;padding:14px 18px;text-align:center}
+.hero-timer p{margin:0 0 10px;font-size:14.5px;color:var(--beige)}
+.hero-timer p b{color:var(--gold2)}
+.hero-timer .cd i{background:var(--cream);color:var(--forest)}
+.kit-timer{padding:14px 12px}
+.kit-timer .cd{margin-top:8px}
+.urgent .cd i{background:#8E3B2A!important;color:#FFF3E6!important}
+.timerbar.urgent{background:linear-gradient(180deg,#B5573F,#8E3B2A);color:#FFF3E6}
+.timerbar.urgent a{color:#FFF3E6}
+.timerbar.urgent .cd i{background:#231F12!important;color:#FFD9C7!important}
+@media (max-width:480px){.timerbar{font-size:13px;gap:6px 8px}.timerbar .tb-go{display:none}}
+@media (prefers-reduced-motion:no-preference){.urgent .cd i{animation:pulse 1s ease-in-out infinite}}
+@keyframes pulse{50%{transform:scale(1.06)}}
 /* faq */
 details{border-bottom:1px solid #E1D8BE;padding:6px 0}
 summary{cursor:pointer;list-style:none;padding:16px 40px 16px 0;font-weight:600;position:relative;min-height:44px}
@@ -203,6 +223,7 @@ footer img{width:110px}
       <h1>Você não precisa ser vidente para ler Tarot</h1>
       <p class="lead">Em 3 dias, você faz sua primeira leitura sozinha, lendo a imagem e não o livro. Um caminho leve para ouvir a sua intuição e ter mais clareza nas suas escolhas, mesmo que nunca tenha tirado uma carta.</p>
       <a class="btn" href="#oferta">Quero começar meu desafio</a>
+      <div class="hero-timer" id="hero-timer" hidden></div>
       <div class="trust"><span>A partir de R$ 17</span><span>Baralho para imprimir incluso</span><span>Garantia de 7 dias</span></div>
     </div>
     <div class="cover">
@@ -452,13 +473,15 @@ footer img{width:110px}
   var bar = document.getElementById('timerbar'), kt = document.getElementById('kit-timer'),
       old = document.getElementById('kit-old'), price = document.getElementById('kit-price'),
       save = document.getElementById('kit-save'), btn = document.getElementById('buy-kit');
+  var hero = document.getElementById('hero-timer');
   function fmt(ms){ var t=Math.max(0,Math.ceil(ms/1000)), m=Math.floor(t/60), s=t%60; return (m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
+  function caixas(t, lg){ var p=t.split(':'); return '<span class="cd'+(lg?' lg':'')+'"><i>'+p[0]+'</i><em>:</em><i>'+p[1]+'</i></span>'; }
   function encerrar(){
     window.KIT_PRICE_NOW = 37;
     var antigo = new URL(btn.href), novo = new URL(LINK_KIT_37);
     antigo.searchParams.forEach(function(v,k){ novo.searchParams.set(k,v); });
     btn.href = novo.toString();
-    price.textContent = '37'; old.hidden = true; kt.hidden = true;
+    price.textContent = '37'; old.hidden = true; kt.hidden = true; hero.hidden = true;
     save.textContent = 'R$ 47,70 em presentes por R$ 20 a mais';
     bar.className = 'timerbar ended';
     bar.innerHTML = 'A oferta de boas-vindas terminou. O Kit Desafio Completo agora custa R$ 37. <a href="#oferta">Ver opções</a>';
@@ -467,13 +490,15 @@ footer img{width:110px}
   function tick(){
     var falta = fim - Date.now();
     if (falta <= 0) { clearInterval(iv); encerrar(); return; }
-    var t = fmt(falta);
-    bar.innerHTML = 'Oferta de boas-vindas: Kit Desafio Completo de R$ 37 por <b>R$ 27</b> · termina em <b>'+t+'</b> <a href="#oferta">Garantir</a>';
-    kt.innerHTML = 'Esse preço vale só por mais <b>'+t+'</b>. Depois, o kit passa a custar R$ 37.';
+    var t = fmt(falta), urg = falta < 120000;
+    bar.innerHTML = '<a href="#oferta" style="text-decoration:none">Kit de R$ 37 por <b>R$ 27</b> só por mais</a>'+caixas(t)+'<a class="tb-go" href="#oferta">Garantir</a>';
+    hero.innerHTML = '<p>Oferta de boas-vindas: <b>kit completo de R$ 37 por R$ 27</b></p>'+caixas(t,true)+'<div class="cd-lbl"><span>min</span><span>seg</span></div>';
+    kt.innerHTML = 'Esse preço termina em'+caixas(t,true)+'<div style="margin-top:8px">Depois, o kit passa a custar R$ 37.</div>';
+    [bar,hero,kt].forEach(function(el){ el.classList.toggle('urgent', urg); });
   }
   window.KIT_PRICE_NOW = 27;
   if (fim - Date.now() <= 0) { encerrar(); return; }
-  old.hidden = false; kt.hidden = false; bar.hidden = false;
+  old.hidden = false; kt.hidden = false; bar.hidden = false; hero.hidden = false;
   tick(); var iv = setInterval(tick, 1000);
 })();
 </script>
