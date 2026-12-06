@@ -125,6 +125,15 @@ p{margin:0 0 1em}
 .seal7 b{display:block;font:400 36px/1 "Branch",serif}
 .guarantee p{margin:0;color:#E9E2CC;font-size:15.5px}
 .pay{max-width:920px;margin:18px auto 0;text-align:center;font-size:14px;color:var(--beige)}
+/* cronômetro da oferta de boas-vindas */
+.timerbar{position:sticky;top:0;z-index:10;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231F12;text-align:center;font:600 14.5px/1.35 "Montserrat",sans-serif;padding:9px 14px}
+.timerbar b,.kit-timer b{font-variant-numeric:tabular-nums}
+.timerbar a{color:#231F12;font-weight:700}
+.timerbar.ended{background:var(--brown);color:var(--cream)}
+.timerbar.ended a{color:var(--gold2)}
+.old{font:600 18px "Montserrat";opacity:.55;text-decoration:line-through;margin-right:8px;vertical-align:middle}
+.kit-timer{background:#F1E6CC;border:1px dashed var(--gold);border-radius:12px;padding:9px 12px;font-size:14px;font-weight:600;color:var(--brown);text-align:center;margin:0 0 16px}
+[hidden]{display:none!important}
 /* faq */
 details{border-bottom:1px solid #E1D8BE;padding:6px 0}
 summary{cursor:pointer;list-style:none;padding:16px 40px 16px 0;font-weight:600;position:relative;min-height:44px}
@@ -183,6 +192,7 @@ footer img{width:110px}
 </script>
 </head>
 <body>
+<div class="timerbar" id="timerbar" hidden></div>
 
 <header class="hero">
   <div class="top"><img src="img/desafio-tarot/01-logo-340.webp" width="340" height="204" decoding="async" alt="Saberes da Alma"></div>
@@ -199,6 +209,21 @@ footer img{width:110px}
     </div>
   </div>
 </header>
+
+<section class="band" id="depoimentos">
+  <div class="wrap">
+    <div class="narrow center">
+      <h2>O que as alunas dizem</h2>
+      <p style="margin-top:16px">Mensagens reais de alunas da Saberes da Alma no WhatsApp. Os nomes e as fotos foram ocultados para preservar a privacidade delas.</p>
+    </div>
+    <div class="deps">
+      <figure><img src="img/desafio-tarot/07-mensagem-de-aluna-agradeco-demais-por-to.webp" width="640" height="260" decoding="async" alt="Mensagem de aluna: Agradeço demais por todos os ensinamentos do curso e do carinho e atenção de todas" loading="lazy"></figure>
+      <figure><img src="img/desafio-tarot/08-mensagem-de-aluna-maravilhoso-nao-define.webp" width="640" height="435" decoding="async" alt="Mensagem de aluna: Maravilhoso não define meu sentimento. Amei demais" loading="lazy"></figure>
+      <figure><img src="img/desafio-tarot/09-mensagem-de-aluna-se-eu-for-contemplada-.webp" width="640" height="535" decoding="async" alt="Mensagem de aluna: Se eu for contemplada pelo universo em dar aula de tarot vou acrescentar esse material rico" loading="lazy"></figure>
+    </div>
+    <div class="mid-cta"><a class="btn" href="#oferta">Quero começar meu desafio</a></div>
+  </div>
+</section>
 
 <section class="band cream">
   <div class="narrow center">
@@ -295,21 +320,6 @@ footer img{width:110px}
   </div>
 </section>
 
-<section class="band" id="depoimentos">
-  <div class="wrap">
-    <div class="narrow center">
-      <h2>O que as alunas dizem</h2>
-      <p style="margin-top:16px">Mensagens reais de alunas da Saberes da Alma no WhatsApp. Os nomes e as fotos foram ocultados para preservar a privacidade delas.</p>
-    </div>
-    <div class="deps">
-      <figure><img src="img/desafio-tarot/07-mensagem-de-aluna-agradeco-demais-por-to.webp" width="640" height="260" decoding="async" alt="Mensagem de aluna: Agradeço demais por todos os ensinamentos do curso e do carinho e atenção de todas" loading="lazy"></figure>
-      <figure><img src="img/desafio-tarot/08-mensagem-de-aluna-maravilhoso-nao-define.webp" width="640" height="435" decoding="async" alt="Mensagem de aluna: Maravilhoso não define meu sentimento. Amei demais" loading="lazy"></figure>
-      <figure><img src="img/desafio-tarot/09-mensagem-de-aluna-se-eu-for-contemplada-.webp" width="640" height="535" decoding="async" alt="Mensagem de aluna: Se eu for contemplada pelo universo em dar aula de tarot vou acrescentar esse material rico" loading="lazy"></figure>
-    </div>
-    <div class="mid-cta"><a class="btn" href="#oferta">Quero viver isso também</a></div>
-  </div>
-</section>
-
 <section class="band" id="oferta">
   <div class="wrap">
     <div class="narrow center">
@@ -342,8 +352,9 @@ footer img{width:110px}
           <li>Palavras-Chave do Tarot</li>
           <li>Tarot para o Dia a Dia</li>
         </ul>
-        <div class="save">Por só R$ 10 a mais, você leva os três presentes</div>
-        <div class="price"><small>R$</small>27</div>
+        <div class="save" id="kit-save">Por só R$ 10 a mais, você leva os três presentes</div>
+        <div class="price"><span class="old" id="kit-old" hidden>R$ 37</span><small>R$</small><span id="kit-price">27</span></div>
+        <div class="kit-timer" id="kit-timer" hidden></div>
         <p class="note">pagamento único</p>
         <a class="btn big" id="buy-kit" href="https://sun.eduzz.com/rdvgskg4">Quero o kit completo</a>
       </div>
@@ -406,8 +417,9 @@ footer img{width:110px}
 <script>
   document.querySelectorAll('a[href*="eduzz.com/"]').forEach(function(a){
     a.addEventListener('click', function(){
-      var kit = a.href.indexOf('rdvgskg4')>-1;
-      try { if (window.fbq) fbq('track','InitiateCheckout',{content_name:kit?'Kit Desafio Completo':'Desafio Tarot em 3 Dias',value:kit?27.00:17.00,currency:'BRL'}); } catch(e){}
+      var kit = a.id === 'buy-kit';
+      var kitValue = window.KIT_PRICE_NOW || 27;
+      try { if (window.fbq) fbq('track','InitiateCheckout',{content_name:kit?'Kit Desafio Completo':'Desafio Tarot em 3 Dias',value:kit?kitValue:17.00,currency:'BRL'}); } catch(e){}
     });
   });
 </script>
@@ -419,6 +431,48 @@ footer img{width:110px}
   document.querySelectorAll('a[href*="eduzz.com/"]').forEach(function(a){
     var u=new URL(a.href);keep.forEach(function(v,k){u.searchParams.set(k,v)});a.href=u.toString();
   });
+})();
+</script>
+<script>
+/* CRONÔMETRO DA OFERTA DE BOAS-VINDAS (15 minutos por visitante)
+   Enquanto o tempo corre, o kit sai por R$ 27. Quando acaba, o preço passa
+   a ser R$ 37 de verdade e o botão vai para o checkout de R$ 37.
+   Cole abaixo o link do checkout do kit a R$ 37 na Eduzz.
+   Enquanto LINK_KIT_37 não for um link, o cronômetro fica desligado. */
+(function(){
+  var LINK_KIT_37 = "https://chk.eduzz.com/ou5ix4ez";
+  var MINUTOS = 15, KEY = "sda_tarot3d_oferta_inicio";
+  if (!/^https?:/.test(LINK_KIT_37)) return;
+  var inicio;
+  try { inicio = parseInt(localStorage.getItem(KEY), 10); if (!inicio) { inicio = Date.now(); localStorage.setItem(KEY, String(inicio)); } }
+  catch(e) { inicio = Date.now(); }
+  var fim = inicio + MINUTOS * 60000;
+  var bar = document.getElementById('timerbar'), kt = document.getElementById('kit-timer'),
+      old = document.getElementById('kit-old'), price = document.getElementById('kit-price'),
+      save = document.getElementById('kit-save'), btn = document.getElementById('buy-kit');
+  function fmt(ms){ var t=Math.max(0,Math.ceil(ms/1000)), m=Math.floor(t/60), s=t%60; return (m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
+  function encerrar(){
+    window.KIT_PRICE_NOW = 37;
+    var antigo = new URL(btn.href), novo = new URL(LINK_KIT_37);
+    antigo.searchParams.forEach(function(v,k){ novo.searchParams.set(k,v); });
+    btn.href = novo.toString();
+    price.textContent = '37'; old.hidden = true; kt.hidden = true;
+    save.textContent = 'Por R$ 20 a mais, você leva os três presentes';
+    bar.className = 'timerbar ended';
+    bar.innerHTML = 'A oferta de boas-vindas terminou. O Kit Desafio Completo agora custa R$ 37. <a href="#oferta">Ver opções</a>';
+    bar.hidden = false;
+  }
+  function tick(){
+    var falta = fim - Date.now();
+    if (falta <= 0) { clearInterval(iv); encerrar(); return; }
+    var t = fmt(falta);
+    bar.innerHTML = 'Oferta de boas-vindas: Kit Desafio Completo de R$ 37 por <b>R$ 27</b> · termina em <b>'+t+'</b> <a href="#oferta">Garantir</a>';
+    kt.innerHTML = 'Esse preço vale só por mais <b>'+t+'</b>. Depois, o kit passa a custar R$ 37.';
+  }
+  window.KIT_PRICE_NOW = 27;
+  if (fim - Date.now() <= 0) { encerrar(); return; }
+  old.hidden = false; kt.hidden = false; bar.hidden = false;
+  tick(); var iv = setInterval(tick, 1000);
 })();
 </script>
 </body>
