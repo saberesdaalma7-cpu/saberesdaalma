@@ -154,8 +154,23 @@ p{margin:0 0 1em}
 .timerbar.urgent a{color:#FFF3E6}
 .timerbar.urgent .cd i{background:#231F12!important;color:#FFD9C7!important}
 @media (max-width:480px){.timerbar{font-size:13px;gap:6px 8px}.timerbar .tb-go{display:none}}
-@media (prefers-reduced-motion:no-preference){.urgent .cd i{animation:pulse 1s ease-in-out infinite}}
-@keyframes pulse{50%{transform:scale(1.06)}}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#C0392B;box-shadow:0 0 0 0 rgba(192,57,43,.7);vertical-align:middle;margin-right:6px;flex:none}
+@media (prefers-reduced-motion:no-preference){
+  .cd em{animation:blink 1s steps(1) infinite}
+  .dot{animation:ping 1.2s ease-out infinite}
+  .hero-timer,.kit-timer{animation:glow 1.6s ease-in-out infinite}
+  .timerbar{animation:barpulse 1.6s ease-in-out infinite}
+  .urgent .cd i{animation:flash .5s steps(1) infinite}
+  .timerbar.urgent{animation:barflash 1s steps(1) infinite}
+  .hero-timer.urgent,.kit-timer.urgent{animation:glowred .8s ease-in-out infinite}
+}
+@keyframes blink{50%{opacity:0}}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(192,57,43,0)}100%{box-shadow:0 0 0 0 rgba(192,57,43,0)}}
+@keyframes glow{50%{box-shadow:0 0 0 4px rgba(217,182,110,.55),0 0 22px rgba(217,182,110,.6)}}
+@keyframes glowred{50%{box-shadow:0 0 0 4px rgba(181,87,63,.7),0 0 26px rgba(181,87,63,.8)}}
+@keyframes barpulse{50%{filter:brightness(1.12) saturate(1.15)}}
+@keyframes flash{50%{background:#FFF3E6;color:#8E3B2A}}
+@keyframes barflash{50%{background:#231F12}}
 /* faq */
 details{border-bottom:1px solid #E1D8BE;padding:6px 0}
 summary{cursor:pointer;list-style:none;padding:16px 40px 16px 0;font-weight:600;position:relative;min-height:44px}
@@ -491,9 +506,9 @@ footer img{width:110px}
     var falta = fim - Date.now();
     if (falta <= 0) { clearInterval(iv); encerrar(); return; }
     var t = fmt(falta), urg = falta < 120000;
-    bar.innerHTML = '<a href="#oferta" style="text-decoration:none">Kit de R$ 37 por <b>R$ 27</b> só por mais</a>'+caixas(t)+'<a class="tb-go" href="#oferta">Garantir</a>';
-    hero.innerHTML = '<p>Oferta de boas-vindas: <b>kit completo de R$ 37 por R$ 27</b></p>'+caixas(t,true)+'<div class="cd-lbl"><span>min</span><span>seg</span></div>';
-    kt.innerHTML = 'Esse preço termina em'+caixas(t,true)+'<div style="margin-top:8px">Depois, o kit passa a custar R$ 37.</div>';
+    bar.innerHTML = '<a href="#oferta" style="text-decoration:none"><span class="dot"></span>Kit de R$ 37 por <b>R$ 27</b> só por mais</a>'+caixas(t)+'<a class="tb-go" href="#oferta">Garantir</a>';
+    hero.innerHTML = '<p><span class="dot"></span>Oferta de boas-vindas: <b>kit completo de R$ 37 por R$ 27</b></p>'+caixas(t,true)+'<div class="cd-lbl"><span>min</span><span>seg</span></div>';
+    kt.innerHTML = '<span class="dot"></span>Esse preço termina em'+caixas(t,true)+'<div style="margin-top:8px">Depois, o kit passa a custar R$ 37.</div>';
     [bar,hero,kt].forEach(function(el){ el.classList.toggle('urgent', urg); });
   }
   window.KIT_PRICE_NOW = 27;
