@@ -116,6 +116,8 @@ p{margin:0 0 1em}
 .plan li::before{content:"";position:absolute;left:2px;top:16px;width:13px;height:7px;border-left:2px solid var(--gold2);border-bottom:2px solid var(--gold2);transform:rotate(-45deg)}
 .plan.best li::before{border-color:var(--gold)}
 .plan li.off{opacity:.45;text-decoration:line-through}
+.plan li.off-note{padding-left:0;font-size:14px;opacity:.75;font-style:italic}
+.plan li.off-note::before{display:none}
 .plan li.off::before{display:none}
 .price{font:400 clamp(48px,6vw,62px)/1 "Branch",serif;margin:4px 0 4px;white-space:nowrap}
 .price small{font:600 18px "Montserrat";vertical-align:top;margin-right:4px}
@@ -312,49 +314,6 @@ footer img{width:110px}
         <li>A técnica do silêncio intuitivo e da escrita livre</li>
         <li>Leituras rápidas e leves para família e amigas</li></ul></div>
     </div>
-    <div class="mid-cta"><a class="btn" href="#oferta">Quero fazer minha primeira leitura</a></div>
-  </div>
-</section>
-
-<section class="band cream">
-  <div class="wrap">
-    <h2 class="center">É pra você?</h2>
-    <div class="two">
-      <div class="box yes"><h3>É pra você se...</h3><ul>
-        <li>sente esse chamado pelas cartas há um tempo e não sabe por onde começar</li>
-        <li>tem um baralho guardado e quer, enfim, usar</li>
-        <li>quer usar o Tarot para se conhecer melhor</li>
-        <li>sonha em oferecer uma palavra de conforto para amigas e família</li></ul></div>
-      <div class="box no"><h3>Talvez não seja se...</h3><ul>
-        <li>procura previsões exatas do futuro. Aqui o Tarot é espelho e reflexão, não sentença.</li>
-        <li>procura uma formação profissional. O Desafio é o primeiro passo, não um curso para atender.</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <div class="narrow center">
-      <h2>Os presentes do Kit Desafio Completo</h2>
-      <p style="margin-top:16px">Escolhendo o kit, o desafio vem com três materiais para a sua prática continuar depois dos três dias. Juntos, eles valem R$ 47,70.</p>
-    </div>
-    <div class="gifts">
-      <div class="gift"><div class="im"><img src="img/desafio-tarot/03-capa-do-guia-de-perguntas-poderosas.webp" width="520" height="390" loading="lazy" decoding="async" alt="Capa do Guia de Perguntas Poderosas"></div><div class="tx"><span class="tag">Presente 1</span><div class="val">Vale R$ 19,90</div><h3>Guia de Perguntas Poderosas</h3><p>Muitas vezes a leitura trava na pergunta, não na carta. São 100 perguntas prontas, organizadas por tema: amor, família, carreira, decisões e autoconhecimento.</p></div></div>
-      <div class="gift"><div class="im"><img src="img/desafio-tarot/04-pagina-do-palavras-chave-do-tarot.webp" width="360" height="475" loading="lazy" decoding="async" alt="Página do Palavras-Chave do Tarot"></div><div class="tx"><span class="tag">Presente 2</span><div class="val">Vale R$ 14,90</div><h3>Palavras-Chave do Tarot</h3><p>Uma cola bonita para ter do lado do baralho: luz, sombra e significado invertido de cada carta, para consultar sem precisar decorar.</p></div></div>
-      <div class="gift"><div class="im"><img src="img/desafio-tarot/05-capa-do-tarot-para-o-dia-a-dia.webp" width="520" height="398" loading="lazy" decoding="async" alt="Capa do Tarot para o Dia a Dia"></div><div class="tx"><span class="tag">Presente 3</span><div class="val">Vale R$ 12,90</div><h3>Tarot para o Dia a Dia</h3><p>Um jeito simples de consultar as cartas em poucos minutos, em qualquer lugar, para as pequenas escolhas do cotidiano.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="band cream">
-  <div class="wrap author">
-    <div class="ph"><img src="img/desafio-tarot/06-sibele-miranda-tarologa-e-fundadora-da-s.webp" width="720" height="899" loading="lazy" decoding="async" alt="Sibele Miranda, taróloga e fundadora da Saberes da Alma"></div>
-    <div>
-      <h2>Oi, eu sou a Sibele Miranda</h2>
-      <p style="margin-top:18px">Sou taróloga desde 2017, mestre em Reiki e fundadora da Saberes da Alma. No meu trabalho, junto a leitura simbólica das cartas com contos e mitologia, para ajudar mulheres a reconhecer o que sentem e a refletir sobre as próprias escolhas.</p>
-      <p>Eu sei como é olhar para um baralho e achar que aquilo não é pra você. E sei também como é bonito o momento em que a primeira carta faz sentido. Quero muito viver esse momento com você.</p>
-      <div class="facts"><span>Taróloga desde 2017</span><span>Mestre em Reiki</span><span>Florais de Bach</span></div>
-    </div>
   </div>
 </section>
 
@@ -371,9 +330,7 @@ footer img{width:110px}
         <ul>
           <li>E-book Desafio Tarot em 3 Dias</li>
           <li>Baralho clássico para imprimir (78 cartas)</li>
-          <li class="off">Guia de Perguntas Poderosas</li>
-          <li class="off">Palavras-Chave do Tarot</li>
-          <li class="off">Tarot para o Dia a Dia</li>
+          <li class="off-note">Sem os 3 presentes do kit</li>
         </ul>
         <div class="price"><small>R$</small>17</div>
         <p class="note">pagamento único</p>
@@ -404,6 +361,49 @@ footer img{width:110px}
     <p class="pay">Compra segura pela Eduzz · Acesso enviado por e-mail logo após a confirmação do pagamento</p>
   </div>
 </section>
+
+<section class="band cream">
+  <div class="wrap">
+    <h2 class="center">É pra você?</h2>
+    <div class="two">
+      <div class="box yes"><h3>É pra você se...</h3><ul>
+        <li>sente esse chamado pelas cartas há um tempo e não sabe por onde começar</li>
+        <li>tem um baralho guardado e quer, enfim, usar</li>
+        <li>quer usar o Tarot para se conhecer melhor</li>
+        <li>sonha em oferecer uma palavra de conforto para amigas e família</li></ul></div>
+      <div class="box no"><h3>Talvez não seja se...</h3><ul>
+        <li>procura previsões exatas do futuro. Aqui o Tarot é espelho e reflexão, não sentença.</li>
+        <li>procura uma formação profissional. O Desafio é o primeiro passo, não um curso para atender.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="narrow center">
+      <h2>Conheça os presentes do Kit Desafio Completo</h2>
+      <p style="margin-top:16px">Escolhendo o kit, o desafio vem com três materiais para a sua prática continuar depois dos três dias. Juntos, eles valem R$ 47,70.</p>
+    </div>
+    <div class="gifts">
+      <div class="gift"><div class="im"><img src="img/desafio-tarot/03-capa-do-guia-de-perguntas-poderosas.webp" width="520" height="390" loading="lazy" decoding="async" alt="Capa do Guia de Perguntas Poderosas"></div><div class="tx"><span class="tag">Presente 1</span><div class="val">Vale R$ 19,90</div><h3>Guia de Perguntas Poderosas</h3><p>Muitas vezes a leitura trava na pergunta, não na carta. São 100 perguntas prontas, organizadas por tema: amor, família, carreira, decisões e autoconhecimento.</p></div></div>
+      <div class="gift"><div class="im"><img src="img/desafio-tarot/04-pagina-do-palavras-chave-do-tarot.webp" width="360" height="475" loading="lazy" decoding="async" alt="Página do Palavras-Chave do Tarot"></div><div class="tx"><span class="tag">Presente 2</span><div class="val">Vale R$ 14,90</div><h3>Palavras-Chave do Tarot</h3><p>Uma cola bonita para ter do lado do baralho: luz, sombra e significado invertido de cada carta, para consultar sem precisar decorar.</p></div></div>
+      <div class="gift"><div class="im"><img src="img/desafio-tarot/05-capa-do-tarot-para-o-dia-a-dia.webp" width="520" height="398" loading="lazy" decoding="async" alt="Capa do Tarot para o Dia a Dia"></div><div class="tx"><span class="tag">Presente 3</span><div class="val">Vale R$ 12,90</div><h3>Tarot para o Dia a Dia</h3><p>Um jeito simples de consultar as cartas em poucos minutos, em qualquer lugar, para as pequenas escolhas do cotidiano.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band cream">
+  <div class="wrap author">
+    <div class="ph"><img src="img/desafio-tarot/06-sibele-miranda-tarologa-e-fundadora-da-s.webp" width="720" height="899" loading="lazy" decoding="async" alt="Sibele Miranda, taróloga e fundadora da Saberes da Alma"></div>
+    <div>
+      <h2>Oi, eu sou a Sibele Miranda</h2>
+      <p style="margin-top:18px">Sou taróloga desde 2017, mestre em Reiki e fundadora da Saberes da Alma. No meu trabalho, junto a leitura simbólica das cartas com contos e mitologia, para ajudar mulheres a reconhecer o que sentem e a refletir sobre as próprias escolhas.</p>
+      <p>Eu sei como é olhar para um baralho e achar que aquilo não é pra você. E sei também como é bonito o momento em que a primeira carta faz sentido. Quero muito viver esse momento com você.</p>
+      <div class="facts"><span>Taróloga desde 2017</span><span>Mestre em Reiki</span><span>Florais de Bach</span></div>
+    </div>
+  </div>
+</section>
+
 
 <section class="band cream">
   <div class="narrow">
@@ -499,7 +499,7 @@ footer img{width:110px}
     price.textContent = '37'; old.hidden = true; kt.hidden = true; hero.hidden = true;
     save.textContent = 'R$ 47,70 em presentes por R$ 20 a mais';
     bar.className = 'timerbar ended';
-    bar.innerHTML = 'A oferta de boas-vindas terminou. O Kit Desafio Completo agora custa R$ 37. <a href="#oferta">Ver opções</a>';
+    bar.innerHTML = 'Desafio Tarot em 3 Dias: e-book por R$ 17 ou kit completo por R$ 37. <a href="#oferta">Ver opções</a>';
     bar.hidden = false;
   }
   function tick(){
