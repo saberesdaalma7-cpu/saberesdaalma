@@ -52,6 +52,15 @@ p{margin:0 0 1em}
 .hero .top img{width:170px}
 .hero .grid{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
 .hero .lead{font-size:clamp(17px,1.6vw,19px);color:var(--beige);margin:22px 0 28px;max-width:34em}
+.get{list-style:none;margin:-8px 0 26px;padding:0}
+.get li{position:relative;padding:6px 0 6px 28px;font-size:16px;color:var(--cream)}
+.get li::before{content:"";position:absolute;left:2px;top:13px;width:13px;height:7px;border-left:2px solid var(--gold2);border-bottom:2px solid var(--gold2);transform:rotate(-45deg)}
+/* exemplo de leitura */
+.sample{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center;background:var(--paper);border:1px solid #E3DAC0;border-radius:18px;padding:26px 28px;margin-top:30px}
+.sample .card{width:96px;aspect-ratio:3/5;border-radius:10px;background:var(--forest);border:2px solid var(--gold);display:grid;place-items:center;text-align:center;color:var(--gold2);font:400 22px/1.1 "Branch",serif;padding:8px}
+.sample p{margin:0 0 .7em}
+.sample .q{font-weight:600;color:var(--forest)}
+@media (max-width:600px){.sample{grid-template-columns:minmax(0,1fr)}.sample .card{margin:0 auto}}
 .cover{position:relative;transform:rotate(-2.5deg)}
 .cover img{border-radius:10px;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(217,182,110,.35)}
 .cover .seal{position:absolute;right:-14px;bottom:-22px;width:118px;height:118px;border-radius:50%;background:var(--cream);color:var(--forest);display:grid;place-items:center;text-align:center;font:600 13px/1.25 "Montserrat";box-shadow:0 8px 20px rgba(0,0,0,.3);transform:rotate(2.5deg);border:2px solid var(--gold)}
@@ -238,8 +247,13 @@ footer img{width:110px}
   <div class="grid">
     <div>
       <h1>Leia o Tarot para quem você ama em 3 dias</h1>
-      <p class="lead">Mesmo que nunca tenha tirado uma carta. Um passo por dia, lendo a imagem e não o livro, até a sua primeira leitura para uma amiga, com presença, escuta e uma palavra de cuidado na hora certa.</p>
-      <a class="btn" href="#oferta">Quero ler para quem eu amo</a>
+      <p class="lead">Mesmo que você nunca tenha tirado uma carta. Um passo por dia, lendo a imagem e não o livro, até a sua primeira leitura para uma amiga.</p>
+      <ul class="get">
+        <li>O desafio de 3 dias, com roteiro da primeira leitura</li>
+        <li>As 78 cartas clássicas para imprimir: não precisa comprar baralho</li>
+        <li>Acesso no seu e-mail assim que o pagamento é aprovado</li>
+      </ul>
+      <a class="btn" href="#oferta">Quero ler para quem eu amo · a partir de R$ 17</a>
       <div class="hero-timer" id="hero-timer" hidden></div>
       <div class="trust"><span>A partir de R$ 17</span><span>Baralho para imprimir incluso</span><span>Garantia de 7 dias</span></div>
     </div>
@@ -253,8 +267,8 @@ footer img{width:110px}
 <section class="band" id="depoimentos">
   <div class="wrap">
     <div class="narrow center">
-      <h2>O que as alunas dizem</h2>
-      <p style="margin-top:16px">Mensagens reais de alunas da Saberes da Alma no WhatsApp. Os nomes e as fotos foram ocultados para preservar a privacidade delas.</p>
+      <h2>O que dizem as alunas da Saberes da Alma</h2>
+      <p style="margin-top:16px">Mensagens reais de alunas dos meus cursos no WhatsApp. Os nomes e as fotos foram ocultados para preservar a privacidade delas.</p>
     </div>
     <div class="deps">
       <figure><img src="img/desafio-tarot/07-mensagem-de-aluna-agradeco-demais-por-to.webp" width="640" height="260" decoding="async" alt="Mensagem de aluna: Agradeço demais por todos os ensinamentos do curso e do carinho e atenção de todas" loading="lazy"></figure>
@@ -288,6 +302,16 @@ footer img{width:110px}
     <p>A intuição não é um dom raro. Ela se treina. E se treina com prática simples, um pouquinho por dia, do jeito certo.</p>
     <p>E tem mais: o Tarot fica ainda mais bonito quando a gente lê para quem ama. Uma leitura para uma amiga não é previsão. É presença, escuta e uma palavra de cuidado na hora certa.</p>
     <p>Foi por isso que eu criei o <b>Desafio Tarot em 3 Dias</b>.</p>
+    <h3 style="margin-top:34px;color:var(--forest)">Veja como é, na prática, uma leitura para quem você ama</h3>
+    <div class="sample">
+      <div class="card">A Estrela</div>
+      <div>
+        <p class="q">Sua amiga pergunta: “O que eu preciso enxergar nesse momento?”</p>
+        <p>Você tira uma carta: A Estrela. Em vez de correr para o livro, você olha a imagem. Uma mulher tranquila, despejando água sob um céu estrelado. E pergunta para a sua amiga: “O que essa cena te faz sentir?”</p>
+        <p>A conversa começa ali. Não é previsão, é um espelho. É esse olhar que você treina, um passo por dia, no desafio.</p>
+      </div>
+    </div>
+    <div class="mid-cta"><a class="btn" href="#oferta">Quero aprender a ler assim</a></div>
   </div>
 </section>
 
