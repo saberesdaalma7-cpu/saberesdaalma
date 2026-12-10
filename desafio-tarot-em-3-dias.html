@@ -61,6 +61,20 @@ p{margin:0 0 1em}
 .sample p{margin:0 0 .7em}
 .sample .q{font-weight:600;color:var(--forest)}
 @media (max-width:600px){.sample{grid-template-columns:minmax(0,1fr)}.sample .card{margin:0 auto}}
+/* listas do método: pra quem é (✕) e vai conseguir (✓) */
+.xlist,.vlist{list-style:none;margin:30px auto;padding:0;max-width:980px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.xlist li,.vlist li{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid #E3DAC0;border-radius:14px;padding:18px 20px;font-size:16px;color:var(--brown)}
+.xlist li::before,.vlist li::before{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 "Montserrat";margin-top:1px}
+.xlist li::before{content:"✕";background:#EFE3D2;color:#9A5B3C}
+.vlist li::before{content:"✓";background:#E4E8D8;color:#5E6A48}
+/* ancoragem */
+.anc{max-width:640px;margin:34px auto 0;background:var(--forest2);border:1px solid rgba(217,182,110,.3);border-radius:18px;padding:10px 26px}
+.anc .row{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px dashed rgba(207,198,162,.3);font-size:15.5px}
+.anc .row:last-child{border-bottom:0}
+.anc .row b{white-space:nowrap;color:var(--gold2)}
+.anc .tot span{font-weight:700;color:var(--cream)}
+.anc .strike{text-decoration:line-through;opacity:.75}
+.sample{color:var(--ink)}
 .cover{position:relative;transform:rotate(-2.5deg)}
 .cover img{border-radius:10px;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(217,182,110,.35)}
 .cover .seal{position:absolute;right:-14px;bottom:-22px;width:118px;height:118px;border-radius:50%;background:var(--cream);color:var(--forest);display:grid;place-items:center;text-align:center;font:600 13px/1.25 "Montserrat";box-shadow:0 8px 20px rgba(0,0,0,.3);transform:rotate(2.5deg);border:2px solid var(--gold)}
@@ -264,61 +278,47 @@ footer img{width:110px}
   </div>
 </header>
 
-<section class="band" id="depoimentos">
+<section class="band cream" id="pra-quem">
+  <div class="narrow center">
+    <h2>O Desafio é para você que…</h2>
+    <p style="margin-top:18px">Você olha para um baralho de Tarot e alguma coisa te chama. As imagens, os símbolos, aquela sensação de que ali tem algo que conversa com você. Mas aí vem a dúvida.</p>
+  </div>
   <div class="wrap">
-    <div class="narrow center">
-      <h2>O que dizem as alunas da Saberes da Alma</h2>
-      <p style="margin-top:16px">Mensagens reais de alunas dos meus cursos no WhatsApp. Os nomes e as fotos foram ocultados para preservar a privacidade delas.</p>
-    </div>
-    <div class="deps">
-      <figure><img src="img/desafio-tarot/07-mensagem-de-aluna-agradeco-demais-por-to.webp" width="640" height="260" decoding="async" alt="Mensagem de aluna: Agradeço demais por todos os ensinamentos do curso e do carinho e atenção de todas" loading="lazy"></figure>
-      <figure><img src="img/desafio-tarot/08-mensagem-de-aluna-maravilhoso-nao-define.webp" width="640" height="435" decoding="async" alt="Mensagem de aluna: Maravilhoso não define meu sentimento. Amei demais" loading="lazy"></figure>
-      <figure><img src="img/desafio-tarot/09-mensagem-de-aluna-se-eu-for-contemplada-.webp" width="640" height="535" decoding="async" alt="Mensagem de aluna: Se eu for contemplada pelo universo em dar aula de tarot vou acrescentar esse material rico" loading="lazy"></figure>
-    </div>
-    <div class="mid-cta"><a class="btn" href="#oferta">Quero começar meu desafio</a></div>
-  </div>
-</section>
-
-<section class="band cream">
-  <div class="narrow center">
-    <h2>Talvez você sinta essa curiosidade há muito tempo</h2>
-    <p style="margin-top:18px">Você olha para um baralho de Tarot e alguma coisa te chama. As imagens, os símbolos, aquela sensação de que ali tem algo que conversa com você. Mas aí vem a dúvida:</p>
-  </div>
-  <div class="wrap doubts">
-    <div>“Será que eu consigo? São tantas cartas...”</div>
-    <div>“E se eu ler errado para alguém?”</div>
-    <div>“E se sair A Morte na leitura?”</div>
+    <ul class="xlist">
+      <li>sente o chamado pelas cartas há tempo e não sabe por onde começar</li>
+      <li>acha que são cartas demais para decorar</li>
+      <li>tem medo de ler errado para alguém</li>
+      <li>trava só de pensar em sair A Morte numa leitura</li>
+      <li>tem um baralho guardado na gaveta, esperando o dia de se sentir pronta</li>
+      <li>acredita que Tarot é só para quem “nasceu vidente”</li>
+    </ul>
   </div>
   <div class="narrow center">
-    <p>Eu entendo. De verdade. E já te digo: você não precisa ser vidente para ler Tarot. Muita gente compra o baralho com o maior carinho e deixa ele guardado na gaveta, esperando o dia em que vai se sentir pronta.</p>
-    <p class="quote">E se esse dia pudesse ser hoje?</p>
+    <p class="quote">Você não precisa ser vidente para ler Tarot. E se o seu dia de começar pudesse ser hoje?</p>
   </div>
 </section>
 
 <section class="band">
-  <div class="narrow">
-    <h2>O Tarot não é sobre decorar significados</h2>
-    <p style="margin-top:18px">Depois de quase dez anos lendo cartas, eu aprendi uma coisa que queria ter ouvido lá no começo: <b>Tarot é sobre olhar, sentir e conversar com a imagem.</b></p>
-    <p>A intuição não é um dom raro. Ela se treina. E se treina com prática simples, um pouquinho por dia, do jeito certo.</p>
-    <p>E tem mais: o Tarot fica ainda mais bonito quando a gente lê para quem ama. Uma leitura para uma amiga não é previsão. É presença, escuta e uma palavra de cuidado na hora certa.</p>
-    <p>Foi por isso que eu criei o <b>Desafio Tarot em 3 Dias</b>.</p>
-    <h3 style="margin-top:34px;color:var(--forest)">Veja como é, na prática, uma leitura para quem você ama</h3>
-    <div class="sample">
-      <div class="card">A Estrela</div>
-      <div>
-        <p class="q">Sua amiga pergunta: “O que eu preciso enxergar nesse momento?”</p>
-        <p>Você tira uma carta: A Estrela. Em vez de correr para o livro, você olha a imagem. Uma mulher tranquila, despejando água sob um céu estrelado. E pergunta para a sua amiga: “O que essa cena te faz sentir?”</p>
-        <p>A conversa começa ali. Não é previsão, é um espelho. É esse olhar que você treina, um passo por dia, no desafio.</p>
-      </div>
-    </div>
-    <div class="mid-cta"><a class="btn" href="#oferta">Quero aprender a ler assim</a></div>
+  <div class="narrow center">
+    <h2>Ao fim dos 3 dias, você vai conseguir…</h2>
+    <p style="margin-top:18px">Depois de quase dez anos lendo cartas, aprendi uma coisa que queria ter ouvido lá no começo: <b>Tarot é sobre olhar, sentir e conversar com a imagem.</b> A intuição se treina, um pouquinho por dia.</p>
+  </div>
+  <div class="wrap">
+    <ul class="vlist">
+      <li>preparar o seu ritual e formular uma boa pergunta</li>
+      <li>ler uma carta olhando a imagem, sem depender do livro</li>
+      <li>fazer tiragens simples de três cartas, cruz e escolha de caminhos</li>
+      <li>conduzir a sua primeira leitura para uma amiga, do começo ao fim</li>
+      <li>soltar o medo de errar e confiar no que você sente</li>
+      <li>fazer leituras rápidas e leves para a família e as amigas</li>
+    </ul>
   </div>
 </section>
 
-<section class="band dark">
+<section class="band dark" id="conteudo">
   <div class="wrap">
     <div class="narrow center">
-      <h2>Três dias, um passo de cada vez</h2>
+      <h2>O que você vai aprender, um dia de cada vez</h2>
       <p style="margin-top:16px;color:var(--beige)">No fim, você já vai ter feito leituras para você e para quem você ama.</p>
     </div>
     <div class="days">
@@ -338,13 +338,62 @@ footer img{width:110px}
         <li>A técnica do silêncio intuitivo e da escrita livre</li>
         <li>Leituras rápidas e leves para família e amigas</li></ul></div>
     </div>
+    <h3 class="center" style="margin-top:56px;color:var(--cream)">Veja como é, na prática, uma leitura para quem você ama</h3>
+    <div class="sample">
+      <div class="card">A Estrela</div>
+      <div>
+        <p class="q">Sua amiga pergunta: “O que eu preciso enxergar nesse momento?”</p>
+        <p>Você tira uma carta: A Estrela. Em vez de correr para o livro, você olha a imagem. Uma mulher tranquila, despejando água sob um céu estrelado. E pergunta para a sua amiga: “O que essa cena te faz sentir?”</p>
+        <p>A conversa começa ali. Não é previsão, é um espelho. É esse olhar que você treina, um passo por dia, no desafio.</p>
+      </div>
+    </div>
+    <div class="mid-cta"><a class="btn" href="#oferta">Quero aprender a ler assim</a></div>
+  </div>
+</section>
+
+<section class="band" id="depoimentos">
+  <div class="wrap">
+    <div class="narrow center">
+      <h2>O que dizem as alunas da Saberes da Alma</h2>
+      <p style="margin-top:16px">Mensagens reais de alunas dos meus cursos no WhatsApp. Os nomes e as fotos foram ocultados para preservar a privacidade delas.</p>
+    </div>
+    <div class="deps">
+      <figure><img src="img/desafio-tarot/07-mensagem-de-aluna-agradeco-demais-por-to.webp" width="640" height="260" decoding="async" alt="Mensagem de aluna: Agradeço demais por todos os ensinamentos do curso e do carinho e atenção de todas" loading="lazy"></figure>
+      <figure><img src="img/desafio-tarot/08-mensagem-de-aluna-maravilhoso-nao-define.webp" width="640" height="435" decoding="async" alt="Mensagem de aluna: Maravilhoso não define meu sentimento. Amei demais" loading="lazy"></figure>
+      <figure><img src="img/desafio-tarot/09-mensagem-de-aluna-se-eu-for-contemplada-.webp" width="640" height="535" decoding="async" alt="Mensagem de aluna: Se eu for contemplada pelo universo em dar aula de tarot vou acrescentar esse material rico" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band cream">
+  <div class="wrap">
+    <div class="narrow center">
+      <h2>Os presentes do Kit Desafio Completo</h2>
+      <p style="margin-top:16px">Escolhendo o kit, o desafio vem com três materiais para a sua prática continuar depois dos três dias. Juntos, eles valem R$ 47,70.</p>
+    </div>
+    <div class="gifts">
+      <div class="gift"><div class="im"><img src="img/desafio-tarot/03-capa-do-guia-de-perguntas-poderosas.webp" width="520" height="390" loading="lazy" decoding="async" alt="Capa do Guia de Perguntas Poderosas"></div><div class="tx"><span class="tag">Presente 1</span><div class="val">Vale R$ 19,90</div><h3>Guia de Perguntas Poderosas</h3><p>Muitas vezes a leitura trava na pergunta, não na carta. São 100 perguntas prontas, organizadas por tema: amor, família, carreira, decisões e autoconhecimento.</p></div></div>
+      <div class="gift"><div class="im"><img src="img/desafio-tarot/04-pagina-do-palavras-chave-do-tarot.webp" width="360" height="475" loading="lazy" decoding="async" alt="Página do Palavras-Chave do Tarot"></div><div class="tx"><span class="tag">Presente 2</span><div class="val">Vale R$ 14,90</div><h3>Palavras-Chave do Tarot</h3><p>Uma cola bonita para ter do lado do baralho: luz, sombra e significado invertido de cada carta, para consultar sem precisar decorar.</p></div></div>
+      <div class="gift"><div class="im"><img src="img/desafio-tarot/05-capa-do-tarot-para-o-dia-a-dia.webp" width="520" height="398" loading="lazy" decoding="async" alt="Capa do Tarot para o Dia a Dia"></div><div class="tx"><span class="tag">Presente 3</span><div class="val">Vale R$ 12,90</div><h3>Tarot para o Dia a Dia</h3><p>Um jeito simples de consultar as cartas em poucos minutos, em qualquer lugar, para as pequenas escolhas do cotidiano.</p></div></div>
+    </div>
   </div>
 </section>
 
 <section class="band" id="oferta">
   <div class="wrap">
     <div class="narrow center">
-      <h2>Escolha o seu caminho</h2>
+      <h2>Tudo o que você leva no kit</h2>
+    </div>
+    <div class="anc">
+      <div class="row"><span>E-book Desafio Tarot em 3 Dias</span><b>R$ 17,00</b></div>
+      <div class="row"><span>Baralho clássico para imprimir (78 cartas)</span><b>incluso</b></div>
+      <div class="row"><span>Guia de Perguntas Poderosas</span><b>R$ 19,90</b></div>
+      <div class="row"><span>Palavras-Chave do Tarot</span><b>R$ 14,90</b></div>
+      <div class="row"><span>Tarot para o Dia a Dia</span><b>R$ 12,90</b></div>
+      <div class="row tot"><span>Valor total</span><b class="strike">R$ 64,70</b></div>
+    </div>
+    <div class="narrow center">
+      <h2 style="margin-top:56px">Escolha o seu caminho</h2>
       <p style="margin-top:16px;color:var(--beige)">Pagamento único, acesso imediato. Você lê no celular, no computador ou imprime, como preferir.</p>
     </div>
     <div class="plans">
@@ -387,36 +436,19 @@ footer img{width:110px}
 </section>
 
 <section class="band cream">
-  <div class="wrap">
-    <h2 class="center">É pra você?</h2>
-    <div class="two">
-      <div class="box yes"><h3>É pra você se...</h3><ul>
-        <li>sente esse chamado pelas cartas há um tempo e não sabe por onde começar</li>
-        <li>tem um baralho guardado e quer, enfim, usar</li>
-        <li>quer usar o Tarot para se conhecer melhor</li>
-        <li>sonha em oferecer uma palavra de conforto para amigas e família</li></ul></div>
-      <div class="box no"><h3>Talvez não seja se...</h3><ul>
-        <li>procura previsões exatas do futuro. Aqui o Tarot é espelho e reflexão, não sentença.</li>
-        <li>procura uma formação profissional. O Desafio é o primeiro passo, não um curso para atender.</li></ul></div>
-    </div>
+  <div class="narrow">
+    <h2 class="center" style="margin-bottom:24px">Perguntas frequentes</h2>
+    <details><summary>Nunca li Tarot. Consigo?</summary><p>Consegue, sim. O desafio foi feito para quem está começando do zero.</p></details>
+    <details><summary>Preciso ter um baralho?</summary><p>Não precisa comprar nada. O desafio já vem com as 78 cartas clássicas de 1909 em PDF, prontas para imprimir e recortar, com os nomes em português. Se você já tem um Tarot de 78 cartas, pode usar o seu.</p></details>
+    <details><summary>Preciso fazer os três dias seguidos?</summary><p>Não. Os três dias são um caminho, não uma obrigação. Vá no seu ritmo.</p></details>
+    <details><summary>Como recebo o material?</summary><p>Assim que o pagamento for aprovado, você recebe o acesso no e-mail cadastrado.</p></details>
+    <details><summary>O Tarot vai prever meu futuro?</summary><p>Aqui a gente usa o Tarot como espelho: uma forma de refletir, se conhecer e acolher quem você ama. As escolhas continuam sendo suas.</p></details>
+    <details><summary>Serve para quem quer atender profissionalmente?</summary><p>O Desafio é o primeiro passo, não uma formação para atender. Ele é para você se conectar com as cartas e ler para você e para quem você ama.</p></details>
+    <details><summary>Qual a diferença entre o e-book e o kit?</summary><p>O e-book traz o desafio completo dos três dias. O kit traz o desafio e mais três materiais para a sua prática continuar depois: o Guia de Perguntas Poderosas, o Palavras-Chave do Tarot e o Tarot para o Dia a Dia.</p></details>
   </div>
 </section>
 
 <section class="band">
-  <div class="wrap">
-    <div class="narrow center">
-      <h2>Conheça os presentes do Kit Desafio Completo</h2>
-      <p style="margin-top:16px">Escolhendo o kit, o desafio vem com três materiais para a sua prática continuar depois dos três dias. Juntos, eles valem R$ 47,70.</p>
-    </div>
-    <div class="gifts">
-      <div class="gift"><div class="im"><img src="img/desafio-tarot/03-capa-do-guia-de-perguntas-poderosas.webp" width="520" height="390" loading="lazy" decoding="async" alt="Capa do Guia de Perguntas Poderosas"></div><div class="tx"><span class="tag">Presente 1</span><div class="val">Vale R$ 19,90</div><h3>Guia de Perguntas Poderosas</h3><p>Muitas vezes a leitura trava na pergunta, não na carta. São 100 perguntas prontas, organizadas por tema: amor, família, carreira, decisões e autoconhecimento.</p></div></div>
-      <div class="gift"><div class="im"><img src="img/desafio-tarot/04-pagina-do-palavras-chave-do-tarot.webp" width="360" height="475" loading="lazy" decoding="async" alt="Página do Palavras-Chave do Tarot"></div><div class="tx"><span class="tag">Presente 2</span><div class="val">Vale R$ 14,90</div><h3>Palavras-Chave do Tarot</h3><p>Uma cola bonita para ter do lado do baralho: luz, sombra e significado invertido de cada carta, para consultar sem precisar decorar.</p></div></div>
-      <div class="gift"><div class="im"><img src="img/desafio-tarot/05-capa-do-tarot-para-o-dia-a-dia.webp" width="520" height="398" loading="lazy" decoding="async" alt="Capa do Tarot para o Dia a Dia"></div><div class="tx"><span class="tag">Presente 3</span><div class="val">Vale R$ 12,90</div><h3>Tarot para o Dia a Dia</h3><p>Um jeito simples de consultar as cartas em poucos minutos, em qualquer lugar, para as pequenas escolhas do cotidiano.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="band cream">
   <div class="wrap author">
     <div class="ph"><img src="img/desafio-tarot/06-sibele-miranda-tarologa-e-fundadora-da-s.webp" width="720" height="899" loading="lazy" decoding="async" alt="Sibele Miranda, taróloga e fundadora da Saberes da Alma"></div>
     <div>
@@ -425,19 +457,6 @@ footer img{width:110px}
       <p>Eu sei como é olhar para um baralho e achar que aquilo não é pra você. E sei também como é bonito o momento em que a primeira carta faz sentido. Quero muito viver esse momento com você.</p>
       <div class="facts"><span>Taróloga desde 2017</span><span>Mestre em Reiki</span><span>Florais de Bach</span></div>
     </div>
-  </div>
-</section>
-
-
-<section class="band cream">
-  <div class="narrow">
-    <h2 class="center" style="margin-bottom:24px">Perguntas frequentes</h2>
-    <details><summary>Nunca li Tarot. Consigo?</summary><p>Consegue, sim. O desafio foi feito para quem está começando do zero.</p></details>
-    <details><summary>Preciso ter um baralho?</summary><p>Não precisa comprar nada. O desafio já vem com as 78 cartas clássicas de 1909 em PDF, prontas para imprimir e recortar, com os nomes em português. Se você já tem um Tarot de 78 cartas, pode usar o seu.</p></details>
-    <details><summary>Preciso fazer os três dias seguidos?</summary><p>Não. Os três dias são um caminho, não uma obrigação. Vá no seu ritmo.</p></details>
-    <details><summary>Como recebo o material?</summary><p>Assim que o pagamento for aprovado, você recebe o acesso no e-mail cadastrado.</p></details>
-    <details><summary>O Tarot vai prever meu futuro?</summary><p>Aqui a gente usa o Tarot como espelho: uma forma de refletir, se conhecer e acolher quem você ama. As escolhas continuam sendo suas.</p></details>
-    <details><summary>Qual a diferença entre o e-book e o kit?</summary><p>O e-book traz o desafio completo dos três dias. O kit traz o desafio e mais três materiais para a sua prática continuar depois: o Guia de Perguntas Poderosas, o Palavras-Chave do Tarot e o Tarot para o Dia a Dia.</p></details>
   </div>
 </section>
 
@@ -458,7 +477,7 @@ footer img{width:110px}
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><a class="btn" href="#oferta">Quero começar · a partir de R$ 17</a></div>
+<div class="sticky" id="sticky"><a class="btn" href="#oferta">Quero começar meu desafio · a partir de R$ 17</a></div>
 
 <script>
 {
