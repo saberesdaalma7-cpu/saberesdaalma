@@ -58,9 +58,10 @@ p{margin:0 0 1em}
 /* exemplo de leitura */
 .sample{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center;background:var(--paper);border:1px solid #E3DAC0;border-radius:18px;padding:26px 28px;margin-top:30px}
 .sample .card{width:96px;aspect-ratio:3/5;border-radius:10px;background:var(--forest);border:2px solid var(--gold);display:grid;place-items:center;text-align:center;color:var(--gold2);font:400 22px/1.1 "Branch",serif;padding:8px}
+.sample .card-img{width:220px;height:auto;border-radius:14px}
 .sample p{margin:0 0 .7em}
 .sample .q{font-weight:600;color:var(--forest)}
-@media (max-width:600px){.sample{grid-template-columns:minmax(0,1fr)}.sample .card{margin:0 auto}}
+@media (max-width:600px){.sample{grid-template-columns:minmax(0,1fr)}.sample .card,.sample .card-img{margin:0 auto}}
 /* listas do método: pra quem é (✕) e vai conseguir (✓) */
 .xlist,.vlist{list-style:none;margin:30px auto;padding:0;max-width:980px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .xlist li,.vlist li{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid #E3DAC0;border-radius:14px;padding:18px 20px;font-size:16px;color:var(--brown)}
@@ -340,7 +341,7 @@ footer img{width:110px}
     </div>
     <h3 class="center" style="margin-top:56px;color:var(--cream)">Veja como é, na prática, uma leitura para quem você ama</h3>
     <div class="sample">
-      <div class="card">A Estrela</div>
+      <img class="card-img" src="img/desafio-tarot/10-carta-a-estrela.webp" width="480" height="660" loading="lazy" decoding="async" alt="Carta A Estrela do Tarot: uma mulher despejando água sob um céu estrelado">
       <div>
         <p class="q">Sua amiga pergunta: “O que eu preciso enxergar nesse momento?”</p>
         <p>Você tira uma carta: A Estrela. Em vez de correr para o livro, você olha a imagem. Uma mulher tranquila, despejando água sob um céu estrelado. E pergunta para a sua amiga: “O que essa cena te faz sentir?”</p>
