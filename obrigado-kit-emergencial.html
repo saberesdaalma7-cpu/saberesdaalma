@@ -14,15 +14,7 @@
   document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', PIXEL_ID);
   fbq('track', 'PageView');
-  (function(){
-    var q = location.search || '';
-    var chave = 'compra-registrada:' + (q || ('sem-params-' + new Date().toISOString().slice(0,10)));
-    var jaFoi = false; try { jaFoi = localStorage.getItem(chave) === '1'; } catch(e){}
-    if (!jaFoi) {
-      fbq('track', 'Purchase', {content_name: 'Kit Emergencial de Controle Emocional', value: 27.00, currency: 'BRL'});
-      try { localStorage.setItem(chave, '1'); } catch(e){}
-    }
-  })();
+  // A compra é registrada pela Eduzz, no mesmo pixel; enviar daqui contaria a venda duas vezes
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1417219580576846&ev=PageView&noscript=1"/></noscript>
 <style>
