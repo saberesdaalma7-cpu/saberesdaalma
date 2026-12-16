@@ -62,7 +62,9 @@ if (PIXEL_ID) {
   fbq('track', 'PageView');
   // Só registra compra se veio de um checkout da Eduzz (evita compra falsa ao abrir o link à mão)
   var veioDaEduzz = /eduzz\.com/.test(document.referrer || '');
-  if (prod && !boleto && veioDaEduzz) {
+  // Nestes produtos a Eduzz já envia a compra ao mesmo pixel; enviar daqui contaria a venda duas vezes
+  var COMPRA_PELA_EDUZZ = ['kit-relacoes'];
+  if (prod && !boleto && veioDaEduzz && COMPRA_PELA_EDUZZ.indexOf(cod) < 0) {
     var trans = q.get('trans_cod') || q.get('transaction') || q.get('trans') || '';
     var chave = 'compra:' + cod + ':' + (trans || new Date().toISOString().slice(0,10));
     var jaFoi = false; try { jaFoi = localStorage.getItem(chave) === '1'; } catch(e){}
