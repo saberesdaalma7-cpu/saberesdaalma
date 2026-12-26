@@ -202,6 +202,15 @@
     .servico-link::after{content:'→'}
 
     /* ═══ CURSOS ═══ */
+    #gratuitos{background:#F6F1E4}
+    .gratis-topo{text-align:center;margin-bottom:2rem}.gratis-topo .eyebrow{justify-content:center}
+    .gratis-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;max-width:1080px;margin:0 auto}
+    .gratis-card{display:flex;flex-direction:column;align-items:center;text-align:center}
+    .gratis-card img{width:200px;height:283px;object-fit:cover;object-position:top;border-radius:12px;box-shadow:0 18px 40px rgba(59,54,34,.22);margin-bottom:1.2rem}
+    .gratis-card h3{font-family:var(--font-display);font-weight:600;font-size:1.3rem;line-height:1.2;margin-bottom:.5rem}
+    .gratis-card p{line-height:1.7;margin-bottom:1.2rem;flex:1}
+    @media(max-width:1000px){.gratis-inner{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.gratis-inner{grid-template-columns:1fr;gap:2.8rem}}
     #cursos{background:var(--brown)}
     .cursos-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
     .cursos-text p{font-size:.94rem;color:rgba(207,198,162,.75);line-height:1.9;margin-bottom:1.2rem}
@@ -440,6 +449,41 @@
         <div class="curso-pill"><div class="curso-pill-icon">🌸</div><span class="curso-pill-name">Florais de Bach na Prática</span><span class="curso-pill-tag">Em breve</span></div>
         <div class="curso-pill"><div class="curso-pill-icon">🌿</div><span class="curso-pill-name">Autoconhecimento Integrado</span><span class="curso-pill-tag">Em breve</span></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="gratuitos" class="section-pad">
+  <div class="container">
+    <div class="gratis-topo fade-in">
+      <p class="eyebrow">Materiais gratuitos</p>
+      <h2 class="section-title">Para começar <em>com calma</em></h2>
+    </div>
+    <div class="gratis-inner fade-in">
+      <article class="gratis-card">
+        <img src="img/diario-da-autoestima-capa.webp" alt="Capa: Diário da Autoestima" width="420" height="594" loading="lazy">
+        <h3>Diário da Autoestima</h3>
+        <p>30 dias de perguntas para se escutar com mais carinho.</p>
+        <a href="materiais/diario-da-autoestima.pdf" download class="btn btn-dark">Baixar de graça</a>
+      </article>
+      <article class="gratis-card">
+        <img src="img/guia-sente-capa.webp" alt="Capa: Para Entender o Que Você Sente" width="420" height="594" loading="lazy">
+        <h3>Para Entender o Que Você Sente</h3>
+        <p>Um guia para o cansaço, a culpa e a intuição ignorada.</p>
+        <a href="materiais/guia-para-entender-o-que-voce-sente.pdf" download class="btn btn-dark">Baixar de graça</a>
+      </article>
+      <article class="gratis-card">
+        <img src="img/desafio-autocuidado-capa.webp" alt="Capa: Desafio 30 Dias de Autocuidado" width="420" height="594" loading="lazy">
+        <h3>Desafio 30 Dias de Autocuidado</h3>
+        <p>Um gesto pequeno por dia, em uma página para imprimir.</p>
+        <a href="materiais/desafio-30-dias-de-autocuidado.pdf" download class="btn btn-dark">Baixar de graça</a>
+      </article>
+      <article class="gratis-card">
+        <img src="img/procrastinacao-capa.webp" alt="Capa de 30 Dias para Sair da Procrastinação" width="420" height="594" loading="lazy">
+        <h3>30 Dias para Sair da Procrastinação</h3>
+        <p>Uma reflexão e um exercício por dia, sem cobrança.</p>
+        <a href="materiais/30-dias-para-sair-da-procrastinacao.pdf" download class="btn btn-dark">Baixar de graça</a>
+      </article>
     </div>
   </div>
 </section>
